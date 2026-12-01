@@ -1,0 +1,3 @@
+Flask>=3.0
+boto3>=1.36          # 需要 1.28+ 才有 request_checksum_calculation
+waitress>=3.0        # 生产用 WSGI 服务器（可选，但强烈建议）
