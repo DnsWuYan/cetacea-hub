@@ -14,9 +14,12 @@ jobs:
         python-version: ["3.10", "3.12"]
 
     steps:
-      - uses: actions/checkout@v4
+      # 本仓库是 git SHA-256 对象格式（git init --object-format=sha256），
+      # checkout v4/v5 不支持 SHA-256，会报 "couldn't find remote ref <64位sha>"，
+      # 必须用 v7（自 v6.0.3 起支持 SHA-256 仓库）。
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
