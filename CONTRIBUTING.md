@@ -14,7 +14,8 @@
 2. 从 `main` 切分支，一个 PR 只做一件事。
 3. 保持「单文件后端 + 单文件模板」的风格，不要引入前端构建链。
 4. 不要提交个人配置：`.env`、`uploads/`、`notes/`、`.parts/`、`*.log` 都已在 `.gitignore` 里。
-5. 涉及 Python 的改动请确保 `python -m py_compile hub_app.py` 通过；涉及 JS 的请确保 `node --check` 过的了（模板里的脚本可以单独抠出来检查）。
+5. 改完跑一下：`pip install pytest && pytest -q`（CI 也会跑，不联网、不需要 R2）。
+6. 涉及 Python 的改动请确保 `python -m py_compile hub_app.py` 通过；涉及 JS 的请确保 `node --check` 过的了（模板里的脚本可以单独抠出来检查）。
 
 ## 代码风格
 
