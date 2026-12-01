@@ -180,7 +180,5 @@ notes/                本机笔记（运行时生成，不提交）
 
 代码是 [MIT](LICENSE)。
 
-⚠️ **看板娘 `static/whale_girl.png` 不包含在内**：那是作者自绘的角色形象，保留所有权利，
-首发版随项目一起提供仅为演示，请不要单独拿去商用或做成表情包分发。换掉这张图对你的部署没有任何影响。
 
-小鲸鱼想要一张自己的脸的话，把 `templates/hub.html` 和 `templates/login.html` 里的 `.whale` 换掉就行。
+想要修改大肥鱼形象的话，把 `templates/hub.html` 和 `templates/login.html` 里的 `.whale` 换掉就行。
