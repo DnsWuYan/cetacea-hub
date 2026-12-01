@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用问题 / 闲聊
+    url: https://github.com/DnsWuYan/cetacea-hub/discussions
+    about: 部署求助、想法讨论、展示你的站点，都放到 Discussions
+  - name: 安全漏洞
+    url: https://github.com/DnsWuYan/cetacea-hub/security/advisories/new
+    about: 请勿公开提 Issue，用私密报告

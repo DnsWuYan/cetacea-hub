@@ -1,0 +1,28 @@
+name: 功能建议
+description: 想要什么新功能，或者觉得哪里不好用
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      description: 先说场景，再说功能，比直接说「加个 XX」有用得多
+      placeholder: 我在手机上传完文件后，想直接预览一下再决定要不要分享……
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你设想的做法
+      description: 不一定非要实现细节，说说长什么样、怎么操作就行
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及哪一块
+      options:
+        - 上传 / 下载
+        - 文件列表 / 分享
+        - 笔记本
+        - 界面样式
+        - 部署 / 配置
+        - 其他

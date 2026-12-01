@@ -1,0 +1,28 @@
+[project]
+name = "cetacea-hub"
+version = "0.1.0"
+description = "单文件 Flask 文件站：本机 + Cloudflare R2 双存储、断点续传、颜文字笔记本"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "Flask>=3.0,<4",
+  "boto3>=1.36,<2",
+  "waitress>=3.0,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["uploads", "notes", ".parts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # 中文字符宽度不好数，行长交给编辑器

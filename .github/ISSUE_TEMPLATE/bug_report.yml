@@ -1,0 +1,54 @@
+name: Bug 报告
+description: 有东西跑不起来 / 行为不对，用这个
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！贴日志时请先删掉里面的**域名、密钥、真实文件名**。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你期望的结果 vs 实际结果
+      placeholder: 我点了「下载」，希望文件开始下载，结果是页面白屏……
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 用 python hub_app.py 启动
+        2. 选「存到 R2」上传一个 20MB 文件
+        3. 进度到 60% 卡住
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交号
+      description: `git log -1 --format=%h` 的输出
+      placeholder: 6c1f8b1
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: 怎么部署的
+      options:
+        - 本机直接跑（python hub_app.py）
+        - Cloudflare Tunnel
+        - 反向代理（Nginx / Caddy 等）
+        - Docker
+        - 其他
+  - type: input
+    id: r2
+    attributes:
+      label: R2 是否配置
+      description: 有没有填 R2_* 这几个环境变量
+      placeholder: 配了 / 没配
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: 控制台输出（记得脱敏）
+      render: shell

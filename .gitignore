@@ -15,7 +15,9 @@ notes/
 *.log
 .feed_count
 
-# 系统
+# 测试
+.pytest_cache/
+cetacea-test-*/
 .DS_Store
 Thumbs.db
 backup_*/

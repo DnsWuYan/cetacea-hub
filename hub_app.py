@@ -71,6 +71,7 @@ PUBLIC_URL = (env("PUBLIC_URL", "") or "").rstrip("/")
 # R2 桶绑的自定义域名（公共读）。配上就直接 302 过去，边缘直发，比服务端中转快得多
 R2_PUBLIC_BASE = (env("R2_PUBLIC_BASE", "") or "").rstrip("/")
 DL_CHUNK = int(env("DL_CHUNK_MB", "32")) * 1024 * 1024   # 分片下载每段大小
+APP_VERSION = env("APP_VERSION", "0.1.0")
 
 if not ADMIN_PASSWORD:
     ADMIN_PASSWORD = secrets.token_urlsafe(9)
@@ -126,6 +127,7 @@ def _secret_key():
 
 
 app = Flask(__name__)
+DEBUG = env("DEBUG", "0") == "1"        # 开发时设 DEBUG=1：模板改完刷新就生效
 app.config.update(
     SECRET_KEY=_secret_key(),
     UPLOAD_FOLDER=UPLOAD_DIR,
@@ -134,9 +136,9 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=COOKIE_SECURE,
     PREFERRED_URL_SCHEME="https" if COOKIE_SECURE else "http",
-    TEMPLATES_AUTO_RELOAD=True,
+    TEMPLATES_AUTO_RELOAD=DEBUG,
 )
-app.jinja_env.auto_reload = True
+app.jinja_env.auto_reload = DEBUG
 # 在 Cloudflare Tunnel 后面：让 url_for(_external=True) 生成 https 链接
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
@@ -250,6 +252,12 @@ def external_url(endpoint, **values):
 
 
 # ---------------- 登录 ----------------
+# ---------------- 健康检查（给 docker / 反代探活用，不需要登录） ----------------
+@app.route("/healthz")
+def healthz():
+    return jsonify({"ok": True, "r2": R2_READY, "version": APP_VERSION})
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     ip = client_ip()
@@ -321,7 +329,7 @@ def feed_whale():
 def get_upload_mode():
     used = r2_used()
     full = used >= R2_MAX_SIZE
-    return jsonify({"mode": "chunk" if full else "r2",
+    return jsonify({"mode": "chunk" if (full or not R2_READY) else "r2",
                     "used": used, "limit": R2_MAX_SIZE})
 
 
@@ -755,7 +763,7 @@ def r2_stream(key, name):
 @app.route("/download/<path:filename>")
 @login_required
 def download_file(filename):
-    """永久下载链接：本机直接读盘；R2 默认由服务端中转，加 ?direct=1 才直连（快，但会露出 S3 地址）"""
+    """永久下载链接：本机直接读盘；R2 有自定义域名就 302 过去，否则服务端中转"""
     key = clean_key(filename)
     if not key:
         return jsonify({"error": "文件名不合法"}), 400

@@ -1,5 +1,9 @@
 # Cetacea Hub · 鲸鱼中转站
 
+[![CI](https://github.com/DnsWuYan/cetacea-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/DnsWuYan/cetacea-hub/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-00f3ff.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-ff007f.svg)](https://www.python.org/)
+
 一个单文件 Flask 网页文件站：**把文件存在本机或 Cloudflare R2**，登录后从浏览器上传/下载/分享，附赠一个能存颜文字的赛博笔记本。
 
 界面是暗色鲸鱼主题（海上鲸鱼娘当看板娘），全部资源本地打包，不依赖外部 CDN。
@@ -35,7 +39,7 @@
 需要 Python 3.10+。
 
 ```bash
-git clone <你的仓库地址> cetacea-hub
+git clone https://github.com/DnsWuYan/cetacea-hub.git
 cd cetacea-hub
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -48,6 +52,24 @@ python hub_app.py
 打开 <http://127.0.0.1:5001>，用 `.env` 里的口令登录。
 
 不配 R2 也能跑：文件只会存在本机 `uploads/`，页面上 R2 相关的入口会提示不可用。
+
+### 用 Docker 跑
+
+```bash
+cp .env.example .env           # 至少填 ADMIN_PASSWORD
+docker compose up -d
+```
+
+数据落在同目录的 `uploads/`、`notes/`，删容器不丢文件。健康检查走 `GET /healthz`。
+
+### 跑测试
+
+```bash
+pip install pytest
+pytest -q
+```
+
+CI 会在 Python 3.10 / 3.12 上跑同一套（登录、上传下载、笔记、无 R2 降级）。
 
 ## 配置
 
@@ -126,6 +148,7 @@ hub_app.py            全部后端（路由、R2、分片、笔记）
 templates/hub.html    主页面（单文件，内联 CSS/JS）
 templates/login.html  登录页
 static/whale_girl.png 看板娘
+tests/                冒烟测试（pytest，不联网）
 uploads/              本机文件（运行时生成，不提交）
 notes/                本机笔记（运行时生成，不提交）
 .parts/               上传分片的临时目录
@@ -155,4 +178,9 @@ notes/                本机笔记（运行时生成，不提交）
 
 ## 许可
 
-[MIT](LICENSE)
+代码是 [MIT](LICENSE)。
+
+⚠️ **看板娘 `static/whale_girl.png` 不包含在内**：那是作者自绘的角色形象，保留所有权利，
+首发版随项目一起提供仅为演示，请不要单独拿去商用或做成表情包分发。换掉这张图对你的部署没有任何影响。
+
+小鲸鱼想要一张自己的脸的话，把 `templates/hub.html` 和 `templates/login.html` 里的 `.whale` 换掉就行。
