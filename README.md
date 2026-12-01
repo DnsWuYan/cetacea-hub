@@ -4,9 +4,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-00f3ff.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-ff007f.svg)](https://www.python.org/)
 
+本人因UU远程要收费，买了个域名搞monnlight串流。又感觉只用来串流太浪费了，就跟大肥鱼搞出了自己的第一个项目，本项目为本人自用，主要通过网站在局域网内互传文件与笔记，公网互传还在琢磨（可能以后会把家里的台式当服务器使，感觉就是低配的NAS），望各位大佬提出不足与改进意见oz。
+
 一个单文件 Flask 网页文件站：**把文件存在本机或 Cloudflare R2**，登录后从浏览器上传/下载/分享，附赠一个能存颜文字的赛博笔记本。
 
-界面是暗色鲸鱼主题（海上鲸鱼娘当看板娘），全部资源本地打包，不依赖外部 CDN。
+全部资源本地打包，不依赖外部 CDN。
 
 ![首页](docs/img/hub.png)
 
