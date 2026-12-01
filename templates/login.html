@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cetacea · 登录</title>
+<style>
+  :root{--bg:#09090b;--card:#141418;--line:#26262e;--cyan:#00f3ff;--pink:#ff007f;--text:#e8e8f0;--dim:#8a8a9a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 0%,#12203a 0%,var(--bg) 60%);
+    color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:20px
+  }
+  .box{width:100%;max-width:340px;text-align:center}
+  .brand{font-size:13px;letter-spacing:.4em;color:var(--cyan);text-shadow:0 0 16px #00f3ff55;margin-bottom:26px}
+  .card{background:linear-gradient(160deg,#16161c,#101014);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 18px 50px #00000066}
+  .whale{width:84px;height:auto;margin:0 auto 6px;display:block;filter:brightness(1.08) drop-shadow(0 0 12px #00f3ff55);animation:bob 3.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  p.tip{font-size:12px;color:var(--dim);margin-bottom:16px}
+  input{
+    width:100%;background:#0b0b0f;border:1px solid var(--line);border-radius:10px;
+    padding:11px 13px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:.18s
+  }
+  input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00f3ff1a}
+  button{
+    width:100%;margin-top:12px;padding:11px;border-radius:10px;border:1px solid var(--cyan);
+    background:#00f3ff14;color:var(--cyan);font-size:14px;font-family:inherit;cursor:pointer;transition:.18s
+  }
+  button:hover{background:var(--cyan);color:#04141a;box-shadow:0 0 20px #00f3ff66}
+  .err{margin-top:12px;font-size:12px;color:#ffc2dc;background:#ff007f14;border:1px solid #ff007f40;border-radius:9px;padding:8px 10px;animation:shake .32s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .foot{margin-top:16px;font-size:11px;color:#4c4c58}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="brand">C E T A C E A</div>
+  <form class="card" method="POST" autocomplete="on">
+    <img class="whale" src="/static/whale_girl.png" alt="鲸鱼娘" draggable="false">
+    <p class="tip">报上暗号，鲸鱼娘才给你开门～</p>
+    <input type="password" name="password" placeholder="暗号" autofocus
+           autocomplete="current-password" required>
+    <button type="submit">进 门</button>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  </form>
+  <div class="foot">只给主人用的小站</div>
+</div>
+</body>
+</html>

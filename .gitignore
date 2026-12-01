@@ -1,0 +1,21 @@
+# 运行时产生的文件，别提交
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地配置与私钥
+.env
+.flask_secret
+
+# 用户数据
+uploads/
+notes/
+.parts/
+*.log
+.feed_count
+
+# 系统
+.DS_Store
+Thumbs.db
+backup_*/
