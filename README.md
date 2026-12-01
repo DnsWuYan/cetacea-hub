@@ -1,4 +1,4 @@
-# Cetacea Hub · 鲸鱼中转站
+# Cetacea Hub · 哦鲸鲸中转站
 
 [![CI](https://github.com/DnsWuYan/cetacea-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/DnsWuYan/cetacea-hub/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-00f3ff.svg)](LICENSE)
