@@ -10,9 +10,9 @@
 
 全部资源本地打包，不依赖外部 CDN。
 
-![首页](docs/img/hub.png)
+![首页](https://cdn.jsdelivr.net/gh/DnsWuYan/cetacea-hub@main/docs/img/hub.png)
 
-![笔记本](docs/img/notes.png)
+![笔记本](https://cdn.jsdelivr.net/gh/DnsWuYan/cetacea-hub@main/docs/img/notes.png)
 
 ## 功能
 > **在线演示**：<https://hub.9181202.xyz>（因本人没有服务器，是在笔电上跑的，大部分的时候网站会不在线，想看效果还是本地跑好些）
