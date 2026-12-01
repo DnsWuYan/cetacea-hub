@@ -178,6 +178,20 @@ def clean_key(raw):
     return key
 
 
+_R2_TOKEN = re.compile(r"^[0-9a-f]{8}-")
+
+
+def new_r2_key(name):
+    """R2 对象名加 8 位随机前缀：桶绑了公开自定义域时，别人猜不到 URL"""
+    return f"uploads/{secrets.token_hex(4)}-{name}"
+
+
+def display_name(key):
+    """列表里显示的名字：去掉目录与随机前缀"""
+    base = (key or "").split("/")[-1]
+    return _R2_TOKEN.sub("", base) or base
+
+
 def list_r2(prefix=""):
     """分页遍历 R2 对象（单次最多 1000，必须翻页）"""
     paginator = s3.get_paginator("list_objects_v2")
@@ -357,7 +371,7 @@ def presign_upload(filename):
     if r2_used() >= R2_MAX_SIZE:
         return jsonify({"error": "R2 空间已满"}), 403
     name = safe_name(filename)
-    key = f"uploads/{name}"
+    key = new_r2_key(name)
     try:
         url = s3.generate_presigned_url(
             "put_object",
@@ -541,7 +555,8 @@ def api_files():
             key = obj["Key"]
             if key.startswith(NOTE_PREFIX):      # 笔记由笔记本自己展示，不混进文件列表
                 continue
-            files.append({"name": key, "loc": "r2", "size": size,
+            files.append({"name": display_name(key), "key": key, "loc": "r2",
+                          "size": size,
                           "time": obj["LastModified"].timestamp()})
         with _state_lock:
             r2_size["value"] = total
@@ -552,6 +567,7 @@ def api_files():
     files.sort(key=lambda x: x["time"], reverse=True)
     out = [{
         "name": f["name"],
+        "key": f.get("key") or f["name"],
         "loc": f["loc"],
         "bytes": f["size"],
         "size": human_size(f["size"]),

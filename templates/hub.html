@@ -580,7 +580,7 @@ async function loadFiles() {
 
 /* ---------- 下载：直接跳永久链接，让浏览器自己下（手机也不怕 blob） ---------- */
 function downloadFile(f) {
-  const url = '/download/' + segPath(f.name);
+  const url = '/download/' + segPath(f.key || f.name);
   const a = document.createElement('a');
   a.href = url;
   a.download = f.name.split('/').pop();
@@ -593,7 +593,7 @@ function directOn() { return localStorage.getItem('hubDirect') === '1'; }
 
 async function shareFile(f) {
   try {
-    const d = await req('/api/share/' + segPath(f.name));
+    const d = await req('/api/share/' + segPath(f.key || f.name));
     // R2 上的文件本来就挂在公网，永远给公网链接；本机文件才跟着当前访问地址走
     $('#shareUrl').value = f.loc === 'r2'
       ? (d.public_url || d.url)
@@ -615,7 +615,7 @@ async function removeFile(f, btn) {
     await req('/api/delete', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name, loc: f.loc })
+      body: JSON.stringify({ name: f.key || f.name, loc: f.loc })
     });
     toast('扔掉啦');
     await loadFiles();
